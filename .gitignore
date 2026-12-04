@@ -39,3 +39,12 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# kiosk photos written by /api/photos
+/data/
+
+# each machine's own videos (often hundreds of MB); never commit them
+/public/videos/
+
+# Ubuntu kiosk releases built by deploy/ubuntu/setup.sh
+/.releases/

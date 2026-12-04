@@ -34,13 +34,22 @@ describe("parseOptions", () => {
   it("falls back to defaults for absent and non-numeric values", () => {
     const options = parseOptions("ScreenHeight=not-a-number");
     expect(options.screenHeight).toBe(DEFAULT_OPTIONS.screenHeight);
-    expect(options.sceneIdleSeconds).toBe(DEFAULT_OPTIONS.sceneIdleSeconds);
+    expect(options.sessionIdleSeconds).toBe(DEFAULT_OPTIONS.sessionIdleSeconds);
+  });
+
+  it("reads the kiosk id as text", () => {
+    expect(parseOptions("KioskId=north").kioskId).toBe("north");
+  });
+
+  it("falls back to the default kiosk when absent or empty", () => {
+    expect(parseOptions("").kioskId).toBe(DEFAULT_OPTIONS.kioskId);
+    expect(parseOptions("KioskId=").kioskId).toBe(DEFAULT_OPTIONS.kioskId);
   });
 });
 
 describe("bottomBarHeight", () => {
-  it("is one ninth of screen height, as Options.pde derived it", () => {
-    expect(bottomBarHeight(640)).toBe(71);
-    expect(bottomBarHeight(1080)).toBe(120);
+  it("is one sixth of screen height", () => {
+    expect(bottomBarHeight(640)).toBe(107);
+    expect(bottomBarHeight(1080)).toBe(180);
   });
 });
