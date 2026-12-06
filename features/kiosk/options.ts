@@ -13,33 +13,31 @@ export interface KioskOptions {
   screenWidth: number;
   screenHeight: number;
   /**
-   * Seconds a scene may sit untouched before the carousel advances.
-   * `DisplayManager.Draw()` used a hard-coded 30.
-   */
-  sceneIdleSeconds: number;
-  /**
    * Seconds before the session is abandoned outright and the idle screen returns.
    * `DisplayManager.Draw()` used a hard-coded 60.
    */
   sessionIdleSeconds: number;
+  /** Which kiosk this machine is: a key of `KIOSKS` in `features/scenes/map/kiosks.ts`. */
+  kioskId: string;
 }
 
 export const DEFAULT_OPTIONS: KioskOptions = {
   isFullscreen: false,
   screenWidth: 360,
   screenHeight: 640,
-  sceneIdleSeconds: 30,
   sessionIdleSeconds: 60,
+  kioskId: "fields",
 };
 
 /**
- * Bottom bar occupies 1/9 of screen height.
+ * Bottom bar occupies 1/6 of screen height.
  *
- * Options.pde computed this as `height - height * 0.9` rather than exposing it
- * as a setting, "to minimize # of required options". Kept as a derived value
- * for the same reason.
+ * Options.pde computed this as `height - height * 0.9` (1/9) rather than
+ * exposing it as a setting, "to minimize # of required options". Kept as a
+ * derived value for the same reason; raised to 1/6 so the redesigned
+ * navigation keys are large enough to hit comfortably.
  */
-export const BOTTOM_BAR_HEIGHT_RATIO = 1 / 9;
+export const BOTTOM_BAR_HEIGHT_RATIO = 1 / 6;
 
 export function bottomBarHeight(screenHeight: number): number {
   return Math.round(screenHeight * BOTTOM_BAR_HEIGHT_RATIO);
@@ -65,8 +63,8 @@ export function parseOptions(source: string): KioskOptions {
     isFullscreen: readNumber(parsed.isFullscreen, DEFAULT_OPTIONS.isFullscreen ? 1 : 0) !== 0,
     screenWidth: readNumber(parsed.ScreenWidth, DEFAULT_OPTIONS.screenWidth),
     screenHeight: readNumber(parsed.ScreenHeight, DEFAULT_OPTIONS.screenHeight),
-    sceneIdleSeconds: readNumber(parsed.SceneIdleSeconds, DEFAULT_OPTIONS.sceneIdleSeconds),
     sessionIdleSeconds: readNumber(parsed.SessionIdleSeconds, DEFAULT_OPTIONS.sessionIdleSeconds),
+    kioskId: parsed.KioskId || DEFAULT_OPTIONS.kioskId,
   };
 }
 

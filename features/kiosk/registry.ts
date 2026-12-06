@@ -12,6 +12,7 @@
  */
 
 import { IdleScene } from "@/features/scenes/idle";
+import { MainMenuScene } from "@/features/scenes/main-menu";
 import { MapScene } from "@/features/scenes/map";
 import { VideoScene } from "@/features/scenes/video";
 import { CameraScene } from "@/features/scenes/camera";
@@ -32,13 +33,26 @@ export const IDLE_SCENE: SceneDefinition = {
   Component: IdleScene,
 };
 
+/**
+ * Where a session lands after the attract screen. Also held outside the
+ * carousel: auto-advance never drifts onto it, the bottom bar cannot reach it,
+ * and it is left out of `MENU_ITEMS`, so a visitor sees it once per session.
+ */
+export const MAIN_MENU_SCENE: SceneDefinition = {
+  id: "main-menu",
+  name: "Main Menu",
+  Component: MainMenuScene,
+};
+
 export const SCENES: SceneDefinition[] = [
-  { id: "video", name: "Video Player", Component: VideoScene, placeholder: true },
+  { id: "video", name: "Video Player", Component: VideoScene },
   { id: "map", name: "You Are Here", Component: MapScene },
-  { id: "camera", name: "Take a Picture!", Component: CameraScene, placeholder: true },
-  { id: "gallery", name: "Browse the Gallery", Component: GalleryScene, placeholder: true },
-  { id: "board", name: "Draw", Component: BoardScene, placeholder: true },
+  { id: "camera", name: "Take a Picture!", Component: CameraScene},
+  { id: "gallery", name: "Browse the Gallery", Component: GalleryScene},
+  { id: "board", name: "Draw", Component: BoardScene},
   { id: "trivia", name: "Test Your Knowledge", Component: TriviaScene },
-  { id: "feedback", name: "Leave Some Feedback?", Component: FeedbackScene, placeholder: true },
-  { id: "directory", name: "L.U.K.E. Directory", Component: DirectoryScene, placeholder: true },
+  { id: "feedback", name: "Leave Some Feedback?", Component: FeedbackScene},
+  { id: "directory", name: "L.U.K.E. Directory", Component: DirectoryScene},
 ];
+
+export { MENU_ITEMS } from "./menu-items";
